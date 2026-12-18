@@ -56,6 +56,10 @@
         <img src="./images/Nova_IG.png" alt="Nova Passage" />
         <p>Nova Passage (Unreal Engine)</p>
       </div>
+      <div class="portfolio-item" onclick="showProjectDetails('Alchemistry')">
+        <img src="./images/Alchemistry.png" alt="Alchemistry alchemical symbol artwork" />
+        <p>Alchemistry (Game Audio)</p>
+      </div>
     </div>
   </section>
 
@@ -64,13 +68,20 @@
       <div class="project-details-text">
         <h1 id="project-title"></h1>
         <p><strong>Project Type:</strong> <span id="project-type"></span></p>
-        <p><strong>Date:</strong> <span id="project-date"></span></p>
-        <p id="project-description"></p>
+        <p id="project-date-row"><strong>Date:</strong> <span id="project-date"></span></p>
+        <div id="project-description"></div>
         <div id="github-link"></div> <!-- Container for GitHub link -->
       </div>
       <div class="project-details-gallery">
         <div id="gallery-items"></div>
       </div>
+      <section id="audio-controls" class="audio-controls" aria-labelledby="audio-controls-title" hidden>
+        <div class="audio-controls-header">
+          <h2 id="audio-controls-title">Listen to the sound library</h2>
+          <p>Choose a category and sound, then press play.</p>
+        </div>
+        <div id="audio-group-list" class="audio-group-list"></div>
+      </section>
     </div>
     <div class="project-navigation">
       <button id="prev-project" onclick="navigateProject(-1)"><---Previous Project</button>
@@ -85,7 +96,7 @@
   </div>
 
   <footer class="site-footer">
-    <p>&copy; 2025 Aryan Rallan. All rights reserved.</p>
+    <p>&copy; 2027 Aryan Rallan. All rights reserved.</p>
   </footer>
 
 </body>
