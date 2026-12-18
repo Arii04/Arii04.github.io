@@ -450,6 +450,139 @@ h1, h2, h3, h4, h5, h6 {
   color: #000;
 }
 
+.project-description-section + .project-description-section {
+  margin-top: 1.75rem;
+}
+
+.project-details-text .project-description-section h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.8rem;
+}
+
+.project-description-section,
+.project-description-subsection {
+  text-align: left;
+}
+
+.project-description-subsection {
+  margin-top: 1.25rem;
+}
+
+.project-details-text .project-description-subsection h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+}
+
+.project-details-text .project-description-section p,
+.project-details-text .project-description-subsection p {
+  margin-bottom: 0.8rem;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.project-description-section ul {
+  margin: 0 0 0.8rem;
+  padding-left: 1.5rem;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.audio-reference {
+  color: #5d4b7b;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.audio-reference:hover {
+  color: #4a3a63;
+}
+
+.audio-reference:focus-visible {
+  outline: 2px solid #5d4b7b;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.audio-controls {
+  grid-column: 1 / -1;
+  padding: 1.5rem;
+  background-color: #688D5A;
+  border-radius: 10px;
+  scroll-margin-top: 6rem;
+}
+
+.audio-controls[hidden] {
+  display: none;
+}
+
+.audio-controls-header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.audio-controls-header h2 {
+  font-size: 2rem;
+}
+
+.audio-controls-header p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.audio-group-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.audio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem;
+  background-color: #E8D4B0;
+  border: 1px solid #5d4b7b;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+}
+
+.audio-group label {
+  font-family: 'Caudex', serif;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.audio-group select,
+.audio-group audio {
+  width: 100%;
+}
+
+.audio-group select {
+  min-height: 2.75rem;
+  padding: 0.7rem;
+  border: 1px solid #5d4b7b;
+  border-radius: 5px;
+  background-color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.audio-group select:focus-visible,
+.audio-group audio:focus-visible {
+  outline: 3px solid #5d4b7b;
+  outline-offset: 2px;
+}
+
+.audio-status {
+  min-height: 1.4rem;
+  font-size: 0.9rem;
+}
+
 .project-details-gallery {
   grid-column: 2; /* Place gallery in the second column */
   display: grid;
@@ -681,6 +814,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .project-details-container {
+    display: flex;
     flex-direction: column;
     text-align: center;
   }
@@ -697,6 +831,26 @@ h1, h2, h3, h4, h5, h6 {
 
   .project-details-text p {
     font-size: 1.3rem; /* Adjusted for smaller screens */
+  }
+
+  .audio-controls {
+    padding: 1rem;
+  }
+
+  .audio-group-list {
+    grid-template-columns: 1fr;
+  }
+
+  .project-navigation {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .project-navigation button {
+    flex: 1 1 140px;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
   }
 
   .project-details-image {
