@@ -217,6 +217,12 @@ const projects = [
                 ".",
               ],
             ],
+            image: {
+              src: "./images/Alchemistry-Door-Close.png",
+              alt: "Audacity effects applied to the Door Close sound",
+              caption: "Door Close",
+              audioClipSrc: "./audio/Alchemistry/Other/Ambiance/Other - Door Close.wav",
+            },
           },
         ],
       },
@@ -236,6 +242,12 @@ const projects = [
               ],
               "I started with the voice synths (blue), then added the bass notes (orange). I noticed the song's repetitive nature, so I added variation (yellow). It was still missing drums, which I added last (grey).",
             ],
+            image: {
+              src: "./images/Alchemistry-Menu-Music.png",
+              alt: "Menu music arrangement in BeepBox",
+              caption: "Menu music",
+              audioClipLabel: "Menu music",
+            },
           },
           {
             heading: "Combat Music",
@@ -248,6 +260,12 @@ const projects = [
                 " to keep the synergy and allow dynamic switching between combat and out-of-combat music. It keeps all the same notes from the menu music but changes the vocal synths to a super-saw synth (blue). This packs a lot more punch and brings it to the forefront of the player's attention. The only other change was to the percussion in the drums layer, based on feedback from my team (grey from the middle up). This adds a lot more energy and depth to the track, to the point that my team and I were happy with it.",
               ],
             ],
+            image: {
+              src: "./images/Alchemistry-Battle-Music.png",
+              alt: "Battle music arrangement in BeepBox",
+              caption: "Battle music",
+              audioClipLabel: "Battle Music",
+            },
           },
           {
             heading: "Death Music",
@@ -318,7 +336,7 @@ const projects = [
         clips: [
           { label: "Battle Music", src: "./audio/Alchemistry/Other/Source/Music/Battle Music.wav", origin: "BeepBox", originUrl: "https://www.beepbox.co/player/#song=9n31sak2l00e0ft2ma7g0fj07r1i0o432T8v1u1af10r9q012d02x670W7E0T1v2u99f10k8q0331d4aAcF8BcQ4200P6789E179T0v2u22f0q0w10l5d08w4h1E1b8T4v2uf0f0q011z6666ji8k8k3jSBKSJJAArriiiiii07JCABrzrrrrrrr00YrkqHrsrrrrjr005zrAqzrjzrrqr1jRjrqGGrrzsrsA099ijrABJJJIAzrrtirqrqjqixzsrAjrqjiqaqqysttAJqjikikrizrHtBJJAzArzrIsRCITKSS099ijrAJS____Qg99habbCAYrDzh00E0b4h414h0h4g4001000g00418i4zgN8i4z4h414h0h4g4p22NKqf1ji4tlkhOC1IQvKFE_cD2eCieyifajbObB096VE-1ajhWlZdx70SQmIQvK4teAuj8SqDbt8QRfxjN8gHCFO5bNu6cclXkV6242hWG9U5dWfWMbkQwKqAX0ypj6qcY5ZOycG90nDapgFPFB2AxTixx6VEPsHzHK-bTIF5TvvoBCpC00" },
           { label: "Death music", src: "./audio/Alchemistry/Other/Source/Music/Death music.wav" },
-          { label: "Menu music", src: "./audio/Alchemistry/Other/Source/Music/Menu music.wav", origin: "BeepBox", originUrl: "https://www.beepbox.co/player/#song=9n31sak0l00e09t2ma7g0fj07r1i0o432T0v3ua7f10o9q83131d19w0h0E0T1v2ue7f10p7q0331d08A0F5B3Q0140Pea77E361b627638T5v1u50f0qwx10p511d08H-JJAArrqiih999h0E1b6T3v4ugaf0qwx10i611d08SarABJSSSSSRJIAzE1b6b4h414h0h4g4001000g00418i4zgN8i4z4h414h0h4g4p22nKqfijj4tlkhOEuIQvKFE_cD2eCieyifajbObB096VE_p1jhWkzjohMdJ5Hd7Xx7jF7AOdCFOTiddjUkYi4aVGsxiYnxz35uRehwx0AuGyu1juzX0MbuQwIR9S2BHB4pk0WydFB59sB-ntBXcF5yQia0" },
+          { label: "Menu music", src: "./audio/Alchemistry/Other/Source/Music/Menu music.wav", origin: "BeepBox", originUrl: "https://www.beepbox.co/player/#song=9n31sak0l00e0ft2ma7g0fj07r1i0o432T0v3ua7f10o9q83131d19w0h0E0T1v2ue7f10p7q0331d08A0F5B3Q0140Pea77E361b627638T5v1u50f0qwx10p511d08H-JJAArrqiih999h0E1b6T3v4ugaf0qwx10i611d08SarABJSSSSSRJIAzE1b6b4h414h0h4g4001000g00418i4zgN8i4z4h414h0h4g4p22nKqfijj4tlkhOEuIQvKFE_cD2eCieyifajbObB096VE_p1jhWkzjohMdJ5Hd7Xx7jF7AOdCFOTiddjUkYi4aVGsxiYnxz35uRehwx0AuGyu1juzX0MbuQwIR9S2BHB4pk0WydFB59sB-ntBXcF5yQia0" },
         ],
       },
       {
@@ -444,6 +462,45 @@ function updateProjectDetails() {
           subsectionHeading.textContent = subsection.heading;
           subsectionElement.appendChild(subsectionHeading);
           appendParagraphs(subsectionElement, subsection.paragraphs);
+
+          if (subsection.image) {
+            const imageLink = document.createElement("a");
+            imageLink.className = "audio-artwork-link";
+            if (subsection.image.audioClipSrc) {
+              imageLink.href = "#audio-controls";
+              imageLink.dataset.audioSrc = subsection.image.audioClipSrc;
+              imageLink.setAttribute(
+                "aria-label",
+                `Load ${subsection.image.caption} sample and jump to the audio player`
+              );
+            } else {
+              const musicGroup = project.audioGroups.find((group) => group.name === "Music");
+              const musicClip = musicGroup && musicGroup.clips.find(
+                (clip) => clip.label === subsection.image.audioClipLabel
+              );
+              if (!musicClip || !musicClip.originUrl) {
+                throw new Error(`Missing BeepBox source URL for ${subsection.image.caption}`);
+              }
+
+              imageLink.href = musicClip.originUrl;
+              imageLink.target = "_blank";
+              imageLink.rel = "noopener noreferrer";
+              imageLink.setAttribute("aria-label", `Open ${subsection.image.caption} in BeepBox`);
+            }
+
+            const figure = document.createElement("figure");
+            figure.className = "audio-artwork";
+            const image = document.createElement("img");
+            image.src = subsection.image.src;
+            image.alt = subsection.image.alt;
+            const caption = document.createElement("figcaption");
+            caption.textContent = subsection.image.caption;
+
+            figure.append(image, caption);
+            imageLink.appendChild(figure);
+            subsectionElement.appendChild(imageLink);
+          }
+
           sectionElement.appendChild(subsectionElement);
         });
       }
